@@ -1,0 +1,85 @@
+version: "3.9"
+
+services:
+  # ==========================
+  # Eureka Server
+  # ==========================
+  eureka-server:
+    build: ./eureka-server
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - micro-net
+
+  # ==========================
+  # API Gateway (port 8080)
+  # ==========================
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - eureka-server
+      - user-service
+      - order-service
+      - inventory-service
+    environment:
+      # 覆盖 application.yml 的 localhost
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SERVER_PORT=8080
+    networks:
+      - micro-net
+
+  # ==========================
+  # User Service (port 9001)
+  # ==========================
+  user-service:
+    build: ./user-service
+    container_name: user-service
+    ports:
+      - "9001:9001"
+    depends_on:
+      - eureka-server
+    environment:
+      - SERVER_PORT=9001
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    networks:
+      - micro-net
+
+  # ==========================
+  # Order Service (port 9003)
+  # ==========================
+  order-service:
+    build: ./order-service
+    container_name: order-service
+    ports:
+      - "9003:9003"
+    depends_on:
+      - eureka-server
+    environment:
+      - SERVER_PORT=9003
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    networks:
+      - micro-net
+
+  # ==========================
+  # Inventory Service (port 9005)
+  # ==========================
+  inventory-service:
+    build: ./inventory-service
+    container_name: inventory-service
+    ports:
+      - "9005:9005"
+    depends_on:
+      - eureka-server
+    environment:
+      - SERVER_PORT=9005
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    networks:
+      - micro-net
+
+networks:
+  micro-net:
+    driver: bridge

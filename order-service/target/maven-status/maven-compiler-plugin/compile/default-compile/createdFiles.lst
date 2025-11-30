@@ -1,0 +1,4 @@
+org/example/orderservice/controller/OrderController$CreateOrderRequest.class
+org/example/orderservice/controller/OrderController$OrderDetail.class
+org/example/orderservice/controller/OrderController.class
+org/example/orderservice/OrderServiceApplication.class
