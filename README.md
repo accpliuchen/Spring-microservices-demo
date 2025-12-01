@@ -150,3 +150,26 @@ Done
 You can now build, start, stop, restart, clean, and test this entire microservices system using Docker Compose.
 Visit Eureka at http://localhost:8761
 and use the test URLs above to verify each service.
+Runs Eureka, Gateway, User, Order, Inventory services together
+
+# Compile all modules and generate executable Spring Boot JARs
+mvn clean package -DskipTests
+
+## Compile all modules and generate executable Spring Boot JARs
+docker compose up --build
+
+# Meaning:
+
+# up = start all services
+
+# --build = rebuild Docker images based on your Dockerfiles
+
+# Start in background (detached mode):
+docker compose up -d --build
+
+# Stop and remove running containers
+docker compose down
+
+
+# Check if a port is already in use
+# lsof -i :9005
