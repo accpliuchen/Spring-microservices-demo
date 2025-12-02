@@ -173,3 +173,6 @@ docker compose down
 
 # Check if a port is already in use
 # lsof -i :9005
+
+
+mvn clean package -DskipTests && docker compose up --build

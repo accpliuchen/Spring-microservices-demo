@@ -1,2 +1,5 @@
+/Users/accpliuchen/IdeaProjects/Spring-microservices-demo/order-service/src/main/java/org/example/orderservice/config/RestClientConfig.java
 /Users/accpliuchen/IdeaProjects/Spring-microservices-demo/order-service/src/main/java/org/example/orderservice/controller/OrderController.java
+/Users/accpliuchen/IdeaProjects/Spring-microservices-demo/order-service/src/main/java/org/example/orderservice/service/OrderService.java
+/Users/accpliuchen/IdeaProjects/Spring-microservices-demo/order-service/src/main/java/org/example/orderservice/client/InventoryClient.java
 /Users/accpliuchen/IdeaProjects/Spring-microservices-demo/order-service/src/main/java/org/example/orderservice/OrderServiceApplication.java

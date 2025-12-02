@@ -58,9 +58,12 @@ services:
       - "9003:9003"
     depends_on:
       - eureka-server
+      - redis
     environment:
       - SERVER_PORT=9003
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_REDIS_HOST=redis
+      - SPRING_REDIS_PORT=6379
     networks:
       - micro-net
 
@@ -77,6 +80,14 @@ services:
     environment:
       - SERVER_PORT=9005
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    networks:
+      - micro-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"        # 对外暴露可选
     networks:
       - micro-net
 

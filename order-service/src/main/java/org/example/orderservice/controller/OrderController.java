@@ -3,33 +3,33 @@ package org.example.orderservice.controller;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
+
+import org.example.orderservice.service.OrderService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/order")
 public class OrderController {
 
-    @GetMapping("/{id}")
-    public OrderDetail getOrder(@PathVariable String id) {
-        return new OrderDetail(
-                id,
-                new BigDecimal("12.34"),
-                "CREATED",
-                Instant.now(),
-                "order-service"
-        );
+    private final OrderService orderService;
+
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
     }
 
-    @PostMapping("/create")
-    public OrderDetail createOrder(@RequestBody CreateOrderRequest req) {
-        String id = UUID.randomUUID().toString();
-        return new OrderDetail(
-                id,
-                req.getAmount(),
-                "CREATED",
-                Instant.now(),
-                "order-service"
-        );
+    @GetMapping("/{id}")
+    public String getOrder(@PathVariable String id) {
+        // For demo purpose, just return a simple string
+        return "Order " + id + " loaded.";
+    }
+
+    /**
+     * Call inventory-service and cache the stock result in Redis.
+     */
+    @GetMapping("/{id}/with-stock")
+    public String getOrderWithStock(@PathVariable String id) {
+        String stockInfo = orderService.getStockWithCache(id);
+        return "Order " + id + " placed. " + stockInfo;
     }
 
     // DTO: 订单详情

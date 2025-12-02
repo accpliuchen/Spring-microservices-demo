@@ -1,4 +1,7 @@
-org/example/orderservice/controller/OrderController$CreateOrderRequest.class
+org/example/orderservice/service/OrderService.class
 org/example/orderservice/controller/OrderController$OrderDetail.class
+org/example/orderservice/client/InventoryClient.class
+org/example/orderservice/controller/OrderController$CreateOrderRequest.class
+org/example/orderservice/config/RestClientConfig.class
 org/example/orderservice/controller/OrderController.class
 org/example/orderservice/OrderServiceApplication.class
